@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Ответы для собеседования</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f2f4f5);--mut:light-dark(#4d5963,#a9b4bd);--line:light-dark(#d9dee2,#2c353d);--y:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--y);color:#101418;padding:28px 20px 24px}
+header>*,main,nav div{max-width:720px;margin-inline:auto}
+h1{font-size:34px;line-height:1.05;margin-block:0 18px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin-block:0}
+dt{font-weight:700;font-size:20px;line-height:1.3}dd{margin:0;line-height:1.35;padding-top:3px}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px}
+nav div{display:flex;gap:8px}
+button{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;flex:1;border:1.5px solid var(--ink);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,.p:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+main{padding:4px 20px 48px}
+section{padding-block:26px 12px;border-bottom:1px solid var(--line)}
+h2{font-size:23px;line-height:1.35;margin:0}
+.q{color:var(--mut);margin:4px 0 14px}
+.p{display:block;padding:10px 0;cursor:pointer}
+.p b,h2{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.p b{display:block;font-weight:500;font-size:22px;line-height:1.45}
+.p i,.p span{display:block}
+.p i{font-style:normal;color:light-dark(#0b5c8a,#8fcdf0);line-height:1.45}
+.p span{color:var(--mut);font-size:15px}
+.nop .p:not(.o) i,.not .p:not(.o) span{display:none}
+#w{padding-top:26px}#w h2{font-family:inherit}
+li{margin-block:6px}ul{padding-left:20px}
+</style></head><body>
+<header><h1>Jenty, 28 декабря</h1><dl>
+<dt>15:15</dt><dd>быть у метро «Слуцкий гостинец»</dd>
+<dt>15:25</dt><dd>отъезд, на лобовом стекле логотип Jenty</dd>
+<dt>16:00</dt><dd>встреча, по приезде написать HR</dd>
+<dt>17:10</dt><dd>маршрутка обратно в Минск</dd></dl></header>
+<nav><div><button id="bp" aria-pressed="true">Пиньинь</button><button id="bt" aria-pressed="true">Перевод</button></div></nav>
+<main><p class="q" style="margin-top:16px">Скрой пиньинь и перевод, чтобы проверить себя. Нажми на фразу – подсказка откроется только у неё.</p>
+<div id="a"></div>
+<div id="w"><h2>Помни</h2><ul><li>Говори короткими предложениями. Запнулся – точка, начинай новое.</li><li>Добавляй фразу про себя: 我自己…</li><li>Место ставь перед действием: 去中国出差.</li><li>Рассказывай своими словами, дословно не зубри.</li></ul></div>
+</main>
+<script>{
+const D=[
+["先简单介绍一下你自己吧。","Расскажи коротко о себе",[
+["您好！我叫斯拉瓦，今年二十一岁。","Nín hǎo! Wǒ jiào Sīlāwǎ, jīnnián èrshíyī suì.","Здравствуйте! Меня зовут Слава, мне 21 год."],
+["我是白俄罗斯国立外国语大学四年级的学生。","Wǒ shì Bái'éluósī Guólì Wàiguóyǔ Dàxué sì niánjí de xuésheng.","Я студент 4 курса Белорусского государственного университета иностранных языков."],
+["我学汉语已经三年多了，有HSK四级证书，打算明年春天考五级。","Wǒ xué Hànyǔ yǐjīng sān nián duō le, yǒu HSK sì jí zhèngshū, dǎsuàn míngnián chūntiān kǎo wǔ jí.","Учу китайский больше трёх лет, есть сертификат HSK 4, весной собираюсь сдавать пятый."],
+["前段时间我在中学实习，教学生汉语。","Qián duàn shíjiān wǒ zài zhōngxué shíxí, jiāo xuésheng Hànyǔ.","Недавно был на практике в школе, преподавал китайский."],
+["我自己也做一点小生意，帮客户从中国买东西，再运到明斯克。","Wǒ zìjǐ yě zuò yìdiǎn xiǎo shēngyi, bāng kèhù cóng Zhōngguó mǎi dōngxi, zài yùndào Míngsīkè.","Есть и своё небольшое дело: выкупаю клиентам товары из Китая и везу в Минск."],
+["我对物流很感兴趣，所以想来贵公司工作。","Wǒ duì wùliú hěn gǎn xìngqù, suǒyǐ xiǎng lái guì gōngsī gōngzuò.","Мне очень интересна логистика, поэтому хочу работать у вас."]]],
+["你帮客户买什么？怎么运到明斯克？","Что ты покупаешь клиентам и как везёшь?",[
+["好的。我帮客户在拼多多、淘宝上买东西，主要是衣服、鞋子和家居用品。","Hǎo de. Wǒ bāng kèhù zài Pīnduōduō, Táobǎo shàng mǎi dōngxi, zhǔyào shì yīfu, xiézi hé jiājū yòngpǐn.","Выкупаю клиентам товары на Pinduoduo и Taobao, в основном одежду, обувь и вещи для дома."],
+["货先到中国的仓库，再通过货代经过莫斯科运到明斯克。","Huò xiān dào Zhōngguó de cāngkù, zài tōngguò huòdài jīngguò Mòsīkē yùndào Míngsīkè.","Сначала груз приходит на склад в Китае, потом через карго едет через Москву в Минск."],
+["现在我有二十多个客户，所以对运费、时效和包装比较了解。","Xiànzài wǒ yǒu èrshí duō ge kèhù, suǒyǐ duì yùnfèi, shíxiào hé bāozhuāng bǐjiào liǎojiě.","Сейчас у меня больше двадцати клиентов, поэтому неплохо разбираюсь в цене доставки, сроках и упаковке."]]],
+["从中国到明斯克要多长时间？运费怎么算？","Сколько идёт груз и как считается доставка?",[
+["一般要二十天左右，取决于天气和清关的时间。","Yìbān yào èrshí tiān zuǒyòu, qǔjué yú tiānqì hé qīngguān de shíjiān.","Обычно около 20 дней, зависит от погоды и растаможки."],
+["运费按重量算，一公斤大概十三到十四白俄罗斯卢布。","Yùnfèi àn zhòngliàng suàn, yì gōngjīn dàgài shísān dào shísì Bái'éluósī lúbù.","Доставка считается по весу, примерно 13–14 белорусских рублей за кг."],
+["如果货很轻，但是体积很大，有时候要按体积算。","Rúguǒ huò hěn qīng, dànshì tǐjī hěn dà, yǒu shíhou yào àn tǐjī suàn.","Если груз лёгкий, но объёмный, иногда считают по объёму."]]],
+["你学的是汉语，为什么想做销售呢？","Почему продажи?",[
+["我觉得汉语和销售关系很密切。","Wǒ juéde Hànyǔ hé xiāoshòu guānxi hěn mìqiè.","Мне кажется, китайский и продажи тесно связаны."],
+["想做好销售，就要了解客户的语言和文化，这样才能跟客户好好沟通。","Xiǎng zuòhǎo xiāoshòu, jiù yào liǎojiě kèhù de yǔyán hé wénhuà, zhèyàng cái néng gēn kèhù hǎohǎo gōutōng.","Чтобы хорошо продавать, нужно понимать язык и культуру клиента, только так можно нормально общаться."],
+["我自己喜欢跟人打交道，而且做销售能看到自己的成绩，所以我想做这个工作。","Wǒ zìjǐ xǐhuan gēn rén dǎ jiāodào, érqiě zuò xiāoshòu néng kàndào zìjǐ de chéngjì, suǒyǐ wǒ xiǎng zuò zhège gōngzuò.","Сам я люблю работать с людьми, а в продажах виден свой результат, поэтому хочу этим заниматься."]]],
+["你了解我们公司吗？","Что знаешь о нашей компании?",[
+["了解一些。贵公司1999年成立，主要做从中国到俄罗斯和欧洲的公路运输。","Liǎojiě yìxiē. Guì gōngsī yī jiǔ jiǔ jiǔ nián chénglì, zhǔyào zuò cóng Zhōngguó dào Éluósī hé Ōuzhōu de gōnglù yùnshū.","Кое-что знаю. Компания основана в 1999 году, в основном занимается автоперевозками из Китая в Россию и Европу."],
+["贵公司有自己的车队，大约一千辆卡车，在阿拉山口也有办公室。","Guì gōngsī yǒu zìjǐ de chēduì, dàyuē yìqiān liàng kǎchē, zài Ālāshānkǒu yě yǒu bàngōngshì.","У вас свой автопарк, около тысячи грузовиков, есть офис в Алашанькоу."],
+["我想多了解一下：现在中国客户主要运什么货？","Wǒ xiǎng duō liǎojiě yíxià: xiànzài Zhōngguó kèhù zhǔyào yùn shénme huò?","Хотел бы узнать подробнее: что сейчас в основном возят китайские клиенты?"]]],
+["你去过中国吗？","Был в Китае?",[
+["可惜我还没去过中国，但是一直很想去。","Kěxī wǒ hái méi qùguo Zhōngguó, dànshì yìzhí hěn xiǎng qù.","К сожалению, ещё не был, но всегда хотел поехать."],
+["如果以后有机会去中国出差，跟客户见面，我会非常高兴。","Rúguǒ yǐhòu yǒu jīhuì qù Zhōngguó chūchāi, gēn kèhù jiànmiàn, wǒ huì fēicháng gāoxìng.","Если будет возможность съездить в командировку и встретиться с клиентами, буду очень рад."],
+["虽然没去过，但是我经常跟中国的卖家和货代联系，所以比较了解中国人怎么做生意。","Suīrán méi qùguo, dànshì wǒ jīngcháng gēn Zhōngguó de màijiā hé huòdài liánxì, suǒyǐ bǐjiào liǎojiě Zhōngguórén zěnme zuò shēngyi.","Хоть я там и не был, я часто на связи с китайскими продавцами и карго, поэтому неплохо представляю, как китайцы ведут дела."]]],
+["你有什么问题想问我吗？","Есть вопросы ко мне?",[
+["有两个问题。第一，新员工刚开始主要做什么工作？","Yǒu liǎng ge wèntí. Dì yī, xīn yuángōng gāng kāishǐ zhǔyào zuò shénme gōngzuò?","Есть два вопроса. Первый: чем в основном занимаются новые сотрудники вначале?"],
+["第二，如果我通过面试，什么时候可以开始上班？","Dì èr, rúguǒ wǒ tōngguò miànshì, shénme shíhou kěyǐ kāishǐ shàngbān?","Второй: если я пройду собеседование, когда можно будет приступить?"],
+["很高兴认识您，谢谢您的时间。","Hěn gāoxìng rènshi nín, xièxie nín de shíjiān.","Приятно познакомиться, спасибо за ваше время."]]],
+["不好意思，请您再说一遍，好吗？","Если не понял вопрос",[
+["不好意思，请您再说一遍，好吗？","Bù hǎoyìsi, qǐng nín zài shuō yí biàn, hǎo ma?","Извините, повторите, пожалуйста."]]]];
+const row=x=>`<div class="p" role="button" tabindex="0"><b lang="zh-CN">${x[0]}</b><i lang="zh-Latn">${x[1]}</i><span>${x[2]}</span></div>`;
+document.getElementById('a').innerHTML=D.map((d,i)=>i<7?`<section><h2 lang="zh-CN">${d[0]}</h2><p class="q">${d[1]}</p>${d[2].map(row).join('')}</section>`:`<section><h2 style="font-family:inherit">${d[1]}</h2>${d[2].map(row).join('')}</section>`).join('');
+const R=document.body.classList,get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+for(const [id,c] of [['bp','nop'],['bt','not']]){const b=document.getElementById(id),set=h=>{R.toggle(c,h);b.setAttribute('aria-pressed',!h);document.querySelectorAll('.o').forEach(e=>e.classList.remove('o'))};
+set(get(c)==='1');b.onclick=()=>{const h=!R.contains(c);set(h);put(c,h?'1':'0')}}
+const tog=e=>{const p=e.target.closest('.p');if(p)p.classList.toggle('o');return p};
+document.getElementById('a').addEventListener('click',tog);
+document.getElementById('a').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(tog(e))e.preventDefault()}});
+}</script></body></html>
